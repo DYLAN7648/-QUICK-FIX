@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>感謝您的支持！歡迎留下好評</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #ffffff;
+      padding: 30px 24px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    h2 {
+      color: #202124;
+      font-size: 20px;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    p.desc {
+      color: #5f6368;
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    textarea {
+      width: 100%;
+      height: 130px;
+      padding: 12px;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #3c4043;
+      resize: none;
+      box-sizing: border-box;
+      margin-bottom: 16px;
+      background-color: #fafafa;
+    }
+    .btn {
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s;
+    }
+    .btn:active {
+      background-color: #1557b0;
+      transform: scale(0.98);
+    }
+    .switch-btn {
+      background: none;
+      border: none;
+      color: #1a73e8;
+      font-size: 13px;
+      margin-top: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>感謝您的光臨與信任！</h2>
+    <p class="desc">點擊下方按鈕即可自動複製文字，<br>跳轉後在 Google 評論直接「貼上」即可。</p>
+    
+    <textarea id="reviewText" readonly></textarea>
+    
+    <button class="btn" onclick="copyAndGo()">一鍵複製並前往評論</button>
+    <button class="switch-btn" onclick="changeText()">換一段其他內容</button>
+  </div>
+
+  <script>
+    // 👈 修改這裡：換成你的地區、機型與常見維修項目（可自由增減句子）
+    const reviews = [
+      "推！iPhone 電池健康度掉太快，來這家手機維修中心現場更換。師傅技術很專業，價格透明不會亂加價，大概 20 分鐘就搞定了，效率超高！",
+      "手機不小心摔到螢幕破裂，急忙找了附近的手機維修。店員檢測非常仔細，現場直接說明報價跟保固，修完螢幕跟新的一樣，資料也完全保留！",
+      "服務態度超級好！手機突然充不進去電，師傅幫忙免費檢測清潔就解決，還教我平常怎麼保養電池。找手機維修真心推薦這家！"
+    ];
+
+    // 👈 修改這裡：貼上你的 Google 商家「直接評論連結」
+    const googleReviewUrl = "https://g.page/r/你的商家代碼/review";
+
+    let currentIndex = Math.floor(Math.random() * reviews.length);
+    const textarea = document.getElementById('reviewText');
+    textarea.value = reviews[currentIndex];
+
+    function changeText() {
+      currentIndex = (currentIndex + 1) % reviews.length;
+      textarea.value = reviews[currentIndex];
+    }
+
+    function copyAndGo() {
+      textarea.select();
+      textarea.setSelectionRange(0, 99999); // 相容手機瀏覽器
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        alert("評論已複製！即將為您前往 Google 評論頁面，長按「貼上」即可送出。");
+        window.location.href = googleReviewUrl;
+      }).catch(() => {
+        // 備用複製方案
+        document.execCommand("copy");
+        alert("評論已複製！即將為您前往 Google 評論頁面。");
+        window.location.href = googleReviewUrl;
+      });
+    }
+  </script>
+
+</body>
+</html>
